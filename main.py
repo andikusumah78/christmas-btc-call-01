@@ -20,6 +20,10 @@ ENTRY = (
 
 MAX_CHARS = 800
 
+# The judge's first criterion: the text must end with a concrete Christmas Day
+# 2026 price prediction. Guard the build against shipping a text that lost it.
+REQUIRED_MARKERS = ("Christmas Day", "$", "% confidence")
+
 
 def validate_entry(text):
     """The bounty gates the entry at 1-800 UTF-8 characters."""
@@ -27,6 +31,9 @@ def validate_entry(text):
         raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(text)}")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
+    for marker in REQUIRED_MARKERS:
+        if marker not in text:
+            raise ValueError(f"entry must carry its price call ({marker!r} missing)")
     return text
 
 
